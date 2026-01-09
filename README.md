@@ -106,3 +106,19 @@ class Customer {
 
 module.exports = Customer;
 ```
+
+### Factory pattern
+
+Creational design pattern used to create objects without exposing the instantiation logic
+
+```js
+const Employee = require("./Employee");
+const Customer = require("./Customer");
+
+const personFactory = (name, funds = 0, type, employer) => {
+  if (type === "employee") {
+    return new Employee(name, funds, employer);
+  }
+  return new Customer(name, funds);
+};
+```
